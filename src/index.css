@@ -1,0 +1,161 @@
+@import "tailwindcss";
+
+@theme {
+  /* Core Palette Tokens */
+  --color-canvas: #0A1F22;
+  --color-shell: #0A1216;
+  --color-surface: #0C272A;
+  --color-surface-hover: #103236;
+  --color-surface-elevated: #0F2E32;
+  --color-accent: #7BD7CA;
+  --color-accent-bright: #3BDFDE;
+  --color-accent-hover: #90E1D6;
+  --color-border-brand: #218688;
+  --color-border-subtle: rgba(33, 134, 136, 0.28);
+  --color-text-primary: #F2F7F9;
+  --color-text-secondary: #B6D0C7;
+  --color-text-muted: #7FA39A;
+
+  /* Semantic Tokens */
+  --color-success: #35B88A;
+  --color-warning: #E7AD52;
+  --color-error: #E36D73;
+  --color-info: #63A9E8;
+
+  /* Typography */
+  --font-sans: "Plus Jakarta Sans", "Hind Siliguri", system-ui, -apple-system, sans-serif;
+  --font-bangla: "Hind Siliguri", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Elevation / Shadows */
+  --shadow-hairline: 0 1px 0 0 rgba(123, 215, 202, 0.06);
+  --shadow-panel: 0 12px 32px -12px rgba(4, 12, 14, 0.65);
+  --shadow-modal: 0 24px 64px -16px rgba(2, 8, 10, 0.85);
+}
+
+:root {
+  color-scheme: dark;
+  --bg-primary: #0A1F22;
+  --bg-secondary: #0A1216;
+  --bg-card: #0C272A;
+  --bg-card-hover: #103236;
+  --accent-primary: #7BD7CA;
+  --accent-secondary: #3BDFDE;
+  --border-primary: #218688;
+  --border-subtle: rgba(33, 134, 136, 0.26);
+  --border-muted: rgba(33, 134, 136, 0.16);
+  --text-primary: #F2F7F9;
+  --text-secondary: #B6D0C7;
+  --text-muted: #7E9F97;
+  --status-success: #35B88A;
+  --status-warning: #E7AD52;
+  --status-error: #E36D73;
+  --status-info: #63A9E8;
+
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    overflow-x: clip;
+  }
+
+  .lang-bn {
+    font-family: var(--font-bangla);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #7BD7CA;
+    outline-offset: 2px;
+  }
+}
+
+/* Refined Enterprise Scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #0A1216;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(33, 134, 136, 0.35);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(123, 215, 202, 0.45);
+}
+
+/* Smooth reduced motion respect */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Subtle shimmer for loading skeletons */
+@keyframes erp-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(12, 39, 42, 0.9) 25%,
+    rgba(33, 134, 136, 0.22) 50%,
+    rgba(12, 39, 42, 0.9) 75%
+  );
+  background-size: 200% 100%;
+  animation: erp-shimmer 1.6s ease-in-out infinite;
+}
+
+/* Subtle transition utilities */
+.transition-surface {
+  transition: background-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Print Styles for Money Receipt */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #printable-receipt,
+  #printable-receipt * {
+    visibility: visible;
+  }
+  #printable-receipt {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    background: #ffffff !important;
+    color: #0a1216 !important;
+    padding: 32px !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+}
