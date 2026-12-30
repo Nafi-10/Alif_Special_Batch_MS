@@ -662,6 +662,18 @@ export const AppShell: React.FC<AppShellProps> = ({
         <main className={`flex-1 px-4 sm:px-6 lg:px-8 py-6 max-w-[1600px] w-full mx-auto ${mobileBottomItems ? 'pb-24 lg:pb-8' : 'pb-10'}`}>
           {children}
         </main>
+
+        <footer className="shrink-0 border-t border-[#218688]/20 px-4 py-3 text-center text-[11px] text-[#7E9F97]">
+          This is designed and Developed By{' '}
+          <a
+            href="https://www.canveliqsoft.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium text-[#7BD7CA] hover:text-[#A5E6DD] transition-surface"
+          >
+            CanveliqSoft
+          </a>
+        </footer>
       </div>
 
       {/* Mobile Bottom Navigation (Student & Guardian Portals) */}
